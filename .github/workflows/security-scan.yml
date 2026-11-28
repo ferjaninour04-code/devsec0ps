@@ -39,14 +39,20 @@ jobs:
           echo "Juice Shop did not start"
           exit 1
 
+     
       - name: Run OWASP ZAP Baseline Scan
         run: |
-          docker run --rm --network host \
+          docker run --rm --user root --network host \
             -v "$PWD:/zap/wrk/:rw" \
             ghcr.io/zaproxy/zaproxy:stable \
             zap-baseline.py \
             -t http://127.0.0.1:3000 \
-            -r zap-report.html -I
+            -r /zap/wrk/zap-report.html -I
+
+      - name: Verify ZAP Report
+        run: |
+          ls -lh zap-report.html
+          test -s zap-report.html
 
       - name: Upload ZAP Report
         if: always()
@@ -54,4 +60,4 @@ jobs:
         with:
           name: zap-security-report
           path: zap-report.html
-          if-no-files-found: ignore
+          if-no-files-found: error

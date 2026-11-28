@@ -39,7 +39,6 @@ jobs:
           echo "Juice Shop did not start"
           exit 1
 
-     
       - name: Run OWASP ZAP Baseline Scan
         run: |
           docker run --rm --user root --network host \
@@ -47,7 +46,7 @@ jobs:
             ghcr.io/zaproxy/zaproxy:stable \
             zap-baseline.py \
             -t http://127.0.0.1:3000 \
-            -r /zap/wrk/zap-report.html -I
+            -r zap-report.html -I
 
       - name: Verify ZAP Report
         run: |
